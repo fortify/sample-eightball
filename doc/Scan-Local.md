@@ -12,8 +12,8 @@ utilizing any build integration.
     Clean the EightBall build model
 * `sourceanalyzer -b EightBall src/**/*`  
     Translate all source files with a known file extension located in the src directory tree. 
-* `sourceanalyzer -b EightBall -scan -f EightBall.fpr`  
-    Scan the previously translated source files and output potential vulnerabilities to EightBall.fpr
+* `sourceanalyzer -b EightBall -scan -scan-policy classic -f EightBall.fpr`  
+    Scan the previously translated source files using the `classic` scan policy and output potential vulnerabilities to EightBall.fpr
 
 Note that this sample doesn't have any dependencies; for most projects you would also need to pass the 
 `-cp <list of dependency jars>` option when translating the source code. Please see the Fortify Static 
@@ -41,11 +41,14 @@ describe various approaches for using the Maven build integration.
 * `mvn com.fortify.sca.plugins.maven:sca-maven-plugin:<version>:scan`  
     Scan the previously translated source files and output potential vulnerabilities to an FPR file located in the `target/fortify` directory
 
+To apply the `classic` scan policy when scanning through the Maven plugin, set the equivalent
+`com.fortify.sca.ScanPolicy=classic` property in the Fortify Static Code Analyzer `fortify-sca.properties` file.
+
 ### Invoke Maven through Fortify SCA
 
 * `sourceanalyzer -b EightBall -clean`  
     Clean the EightBall build model
 * `sourceanalyzer -b EightBall mvn package`  
     Have sourceanalyzer invoke Maven for you to perform the translation 
-* `sourceanalyzer -b EightBall -scan -f EightBall.fpr`  
-    Scan the previously translated source files and output potential vulnerabilities to EightBall.fpr
+* `sourceanalyzer -b EightBall -scan -scan-policy classic -f EightBall.fpr`  
+    Scan the previously translated source files using the `classic` scan policy and output potential vulnerabilities to EightBall.fpr
